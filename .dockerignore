@@ -1,0 +1,59 @@
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build output
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Git files
+.git/
+.gitignore
+
+# Documentation
+README.md
+docs/
+*.md
+
+# Test files
+test/
+*.spec.ts
+*.test.ts
+coverage/
+.nyc_output/
+
+# Logs
+logs/
+*.log
+
+# PM2
+.pm2/
+
+# Docker files (avoid recursive copy)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
+
+# Temporary files
+tmp/
+temp/
+.cache/

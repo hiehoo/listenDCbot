@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  discord-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: discord-bot
+    restart: unless-stopped
+    
+    # Environment variables
+    env_file:
+      - .env
+    
+    environment:
+      - NODE_ENV=production
+      - TZ=UTC
+    
+    # Port mapping (optional - only if you need WebSocket access)
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    
+    # Volumes for logs and persistent data
+    volumes:
+      - ./logs:/app/logs
+      - ./.env:/app/.env:ro
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "pm2", "ping", "discord-bot"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Network configuration
+    networks:
+      - discord-net
+
+  # Optional: Add monitoring with PM2 Plus
+  # pm2-monitor:
+  #   image: keymetrics/pm2:latest-alpine
+  #   container_name: pm2-monitor
+  #   restart: unless-stopped
+  #   environment:
+  #     - PM2_PUBLIC_KEY=your_public_key
+  #     - PM2_SECRET_KEY=your_secret_key
+  #   volumes:
+  #     - ./logs:/app/logs
+  #   networks:
+  #     - discord-net
+
+networks:
+  discord-net:
+    driver: bridge
+
+# Optional: Add volumes for persistent data
+volumes:
+  logs:
+    driver: local
